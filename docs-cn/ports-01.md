@@ -1,4 +1,4 @@
-# ComfyUI-Easy-Sam3 · 接线图册
+# Easy SAM 3 · 接线图册
 
 [返回节点索引](../README.md#catalog)
 
@@ -20,15 +20,7 @@
 
 工作流标识 `easy framesEditor`　·　菜单 `EasyUse/Sam3`
 
-```mermaid
-flowchart LR
-    N["Frames Editor"]
-    A["images · IMAGE<br/>info · STRING<br/>preview_rescale · FLOAT"] -->|必填| N
-    N -->|输出| Z["positive_coords · STRING<br/>negative_coords · STRING<br/>bboxes · BBOX<br/>frame_index · INT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Frames Editor · 接线图](art/node-001.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -48,15 +40,7 @@ flowchart LR
 
 工作流标识 `easy sam3ModelLoader`　·　菜单 `EasyUse/Sam3`
 
-```mermaid
-flowchart LR
-    N["Load SAM3 Model"]
-    A["device · COMBO<br/>model · COMBO<br/>precision · COMBO<br/>segmentor · COMBO"] -->|必填| N
-    N -->|输出| Z["sam3_model · EASY_SAM3_MODEL"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Load SAM3 Model · 接线图](art/node-002.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -72,15 +56,7 @@ flowchart LR
 
 工作流标识 `easy sam3GetObjectIds`　·　菜单 `EasyUse/Sam3`
 
-```mermaid
-flowchart LR
-    N["SAM3 Get Object IDs"]
-    A["objects · EASY_SAM3_OBJECTS_OUTPUT"] -->|必填| N
-    N -->|输出| Z["object_ids · INT<br/>count · INT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![SAM3 Get Object IDs · 接线图](art/node-003.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -94,15 +70,7 @@ flowchart LR
 
 工作流标识 `easy sam3GetObjectMask`　·　菜单 `EasyUse/Sam3`
 
-```mermaid
-flowchart LR
-    N["SAM3 Get Object Mask"]
-    A["obj_id · INT<br/>objects · EASY_SAM3_OBJECTS_OUTPUT"] -->|必填| N
-    N -->|输出| Z["mask · MASK"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![SAM3 Get Object Mask · 接线图](art/node-004.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -116,17 +84,7 @@ flowchart LR
 
 工作流标识 `easy sam3ImageSegmentation`　·　菜单 `EasyUse/Sam3`
 
-```mermaid
-flowchart LR
-    N["Sam3 Image Segmentation"]
-    A["add_background · COMBO<br/>detection_limit · INT<br/>images · IMAGE<br/>keep_model_loaded · BOOLEAN<br/>另有 3 项"] -->|必填| N
-    B["bboxes · BBOX<br/>coordinates_negative · STRING<br/>coordinates_positive · STRING<br/>mask · MASK"] -->|可选| N
-    N -->|输出| Z["masks · MASK<br/>images · IMAGE<br/>obj_masks · MASK<br/>boxes · BBOX<br/>另有 1 项"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Sam3 Image Segmentation · 接线图](art/node-005.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -153,15 +111,7 @@ flowchart LR
 
 工作流标识 `easy sam3VideoModelExtraConfig`　·　菜单 `EasyUse/Sam3`
 
-```mermaid
-flowchart LR
-    N["SAM3 Video Model Extra Config"]
-    A["assoc_iou_thresh · FLOAT<br/>decrease_alive_for_empty_masks · BOOLEAN<br/>det_nms_thresh · FLOAT<br/>enable_masklet_confirmation · BOOLEAN<br/>另有 13 项"] -->|必填| N
-    N -->|输出| Z["extra_config · EASY_SAM3_EXTRA_CONFIG"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![SAM3 Video Model Extra Config · 接线图](art/node-006.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -190,17 +140,7 @@ flowchart LR
 
 工作流标识 `easy sam3VideoSegmentation`　·　菜单 `EasyUse/Sam3`
 
-```mermaid
-flowchart LR
-    N["SAM3 Video Segmentation"]
-    A["close_after_propagation · BOOLEAN<br/>frame_index · INT<br/>keep_model_loaded · BOOLEAN<br/>max_frames_to_track · INT<br/>另有 8 项"] -->|必填| N
-    B["bbox · BBOX<br/>extra_config · EASY_SAM3_EXTRA_CONFIG<br/>negative_coords · STRING<br/>positive_coords · STRING<br/>另有 1 项"] -->|可选| N
-    N -->|输出| Z["masks · MASK<br/>session_id · STRING<br/>objects · EASY_SAM3_OBJECTS_OUTPUT<br/>obj_masks · MASK"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![SAM3 Video Segmentation · 接线图](art/node-007.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -232,17 +172,7 @@ flowchart LR
 
 工作流标识 `easy sam3Visualization`　·　菜单 `EasyUse/Sam3`
 
-```mermaid
-flowchart LR
-    N["SAM3 Visualization"]
-    A["alpha · FLOAT<br/>font_size · INT<br/>image · IMAGE<br/>obj_masks · MASK<br/>另有 1 项"] -->|必填| N
-    B["scores · FLOAT"] -->|可选| N
-    N -->|输出| Z["visualization · IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![SAM3 Visualization · 接线图](art/node-008.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -260,15 +190,7 @@ flowchart LR
 
 工作流标识 `easy stringToBBox`　·　菜单 `EasyUse/Sam3`
 
-```mermaid
-flowchart LR
-    N["String to BBox"]
-    A["bbox_string · STRING"] -->|必填| N
-    N -->|输出| Z["bbox · BBOX"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![String to BBox · 接线图](art/node-009.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
